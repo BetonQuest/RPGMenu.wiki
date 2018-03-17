@@ -27,4 +27,36 @@ title.
   The command should only contain letters, numbers and `-`. Spaces are not allowed.  
   **Example:** ``
     
+* `open_conditions`: *(string)* ***-optional***  
+  You can add a list of conditions, each one separated by a `,` which all have to be true to open the menu with a bound item or a bound command. Use `packageName.id` to use conditions from other packages and `!` before the id to invert the condition.   
+  **Example:** ``
+
+* `items`: *(configuration section)*   
+  In this section you define the items which should be displayed in the menu.
+  Have a look at [the items section](#the-items-section) part of the wiki which is covering this topic.
+
+* `slots`: *(configuration section)*   
+  In this section you define which items form the `items` sction should be displayed in which slot.
+  Have a look at [the slots section](#the-slots-section) part of the wiki which is covering this topic.
+
+## The `items` section
+The items section contians all items which should be displayed in the menu, defined as individual sections of the config.  
+Each item has the following settings:
+
+* `item`: *([quest item](https://github.com/Co0sh/BetonQuest/wiki/Reference#items))*  
+  The id of a quest item as defined in the `items.yml`. This item will be displayed in the menu.   
+  **Example:** ``
+
+* `amount`: *(variable number)*  ***-optional***  
+  The size of the stack that will be displayed in the menu.
+  You can also use [variables](https://github.com/Co0sh/BetonQuest/wiki/Variables-List) here to have the amount based on  a variable. Amount is optional so you can leave it out to have a stack size of `1`.  
+  **Example:** ``
+
+
   
+
+## The `slots` section
+
+
+
+
