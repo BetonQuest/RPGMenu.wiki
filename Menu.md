@@ -44,7 +44,8 @@ The items section contians all items which should be displayed in the menu, defi
 Each item has the following settings:
 
 * `item`: *([quest item](https://github.com/Co0sh/BetonQuest/wiki/Reference#items))*  
-  The id of a quest item as defined in the `items.yml`. This item will be displayed in the menu.   
+  The id of a quest item as defined in the `items.yml`. This item will be displayed in the menu.
+  Use `packageName.id` to display the item from another package.   
   **Example:** ``
 
 * `amount`: *(variable number)*  ***-optional***  
@@ -52,11 +53,70 @@ Each item has the following settings:
   You can also use [variables](https://github.com/Co0sh/BetonQuest/wiki/Variables-List) here to have the amount based on  a variable. Amount is optional so you can leave it out to have a stack size of `1`.  
   **Example:** ``
 
-
+* `condition`/`conditions`: *(string)*  ***-optional***  
+   You can define one or multiple conditions (seperated by `,`) which all have to be true so that the item is displayed in the menu. Use `packageName.id` to use conditions from other packages and `!` before the id to invert the condition.  
+  **Example:** ``  
   
+* `click`: *(string)*  
+  You can define events (each one separated by `,`) that are run whenever the item is clicked. Use `packageName.id` to use events from other packages.  
+  **Example:** ``    
 
+  If you want to have other events when you left click than when you right click create a section with the two settings:  
+   * `left`: events that are run on left click
+   * `right`: events that are run on right click
+
+  **Example:** 
+  ```
+  click:
+      left: 'give_xp,msg_give_xp'
+      right: 'take_xp,msg_take_xp'
+  ```    
+* `close`: *(boolean)* ***-optional***   
+  If the menu should close after the item was clicked. If this is not set the `default_close` value from the plugins config will be used.  
+  **Example:** ``
+
+*  `text`: *(list of strings)*  
+  In the text section you can specify the text that is displayed if you hover over the item.
+  The lore and the display name of the item specified in `items.yml` will be overwritten by this. 
+  You can use [formatting codes](https://minecraft.gamepedia.com/Formatting_codes) with `&` and [variables](https://github.com/Co0sh/BetonQuest/wiki/Variables-List)
+  
+   **Example:**
+   ```
+   text:
+       - ' '
+       - ' '
+   ```
+   Also like the text in conversations you can provide translations for all languages:
+   ```
+   text:
+      en:
+         - ' '
+         - ' '
+      de:
+         - ' '
+         - ' '
+   ```
+
+### An example for a `items` section:
+```yml
+items:
+```
 ## The `slots` section
+In the slots section you define which items from the items section should be displayed in which slot.
+You can also assign multiple items to the same slot and use conditions in [the items section](#the-items-section) specify which one should be used.
+If you assign multiple items the first one for which all conditions are true will be displayed.
+
+### An example for a `slots` section:
+```yml
+slots:
+```
+
+# Example menu
+
+```yml
 
 
 
+
+```
 
