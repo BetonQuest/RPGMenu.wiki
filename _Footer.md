@@ -1,4 +1,4 @@
-**Also have a look at: [BetonQuest wiki:](https://github.com/Co0sh/BetonQuest/wiki)**
+**Also have a look at: [BetonQuest wiki](https://github.com/Co0sh/BetonQuest/wiki)** - 
 [Events List](https://github.com/Co0sh/BetonQuest/wiki/Events-List),
 [Conditions List](https://github.com/Co0sh/BetonQuest/wiki/Conditions-List),
 [Variables List](https://github.com/Co0sh/BetonQuest/wiki/Variables-List)
