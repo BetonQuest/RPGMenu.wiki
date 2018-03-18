@@ -1,6 +1,8 @@
 # Creating a menu
 After installing the plugin a menu folder is created in each package.
 To create a new menu just create a new `.yml` file in this folder and the plugin will automatically detect it on reload.
+The id which can be used to identify each menu will be the same as the filename, but without the `.yml` extension.
+Therefore you shouldn't use `.` characters in the filename.
 Make shure that you are using `UTF8` as file encoding.
 You can check if the syntax of your config is correct by using [this tool](http://www.yamllint.com/).
 
