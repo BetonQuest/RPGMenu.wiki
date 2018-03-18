@@ -13,26 +13,26 @@ The following section will tell you about each setting which has to be set (or c
   This will be displayed in the top left corner of your menu.
   You can use [Formattingcodes](https://minecraft.gamepedia.com/Formatting_codes) with `&` instead of `§` to color the 
 title.  
-  **Example:** ``
+  **Example:** `title: '&6&lQuests'`
 
 * `height`: *(integer `>0`, `<7`)*  
   This sets how many lines of slots your menu will have.  
-  **Example:** ``
+  **Example:** `height: 3`
 
 * `bind`: *([quest item](https://github.com/Co0sh/BetonQuest/wiki/Reference#items))* ***-optional***   
   You can use this to bind the menu to an item, so that it opens if the player clicks while holding it.
   The item should be defined in the items.yml and you should specify its id here. Use `packageName.id` to use items from other packages.
   This setting is optional so you can leave it out to bind no item.  
-  **Example:** ``
+  **Example:** `bind: menu_quests_open`
 
 * `command`: *(string)* ***-optional***  
   You can use this to create a new command which opens the menu if it is executed by a player.
   The command should only contain letters, numbers and `-`. Spaces are not allowed.  
-  **Example:** ``
+  **Example:** `command: '/quests'`
     
 * `open_conditions`: *(string)* ***-optional***  
   You can add a list of conditions, each one separated by a `,` which all have to be true to open the menu with a bound item or a bound command. Use `packageName.id` to use conditions from other packages and `!` before the id to invert the condition.   
-  **Example:** ``
+  **Example:** `open_conditions: 'menu_quests_open_tag,!sneaking'`
 
 * `items`: *(configuration section)*   
   In this section you define the items which should be displayed in the menu.
@@ -43,26 +43,26 @@ title.
   Have a look at [the slots section](#the-slots-section) part of the wiki which is covering this topic.
 
 ## The `items` section
-The items section contians all items which should be displayed in the menu, defined as individual sections of the config.  
+The items section contians all items which should be displayed in the menu, defined as individual sections of the config. The names of the items should only contain numbers, letters hyphens and underscores. You shouldn't name a item `yes`, `no`, `true` or `false` as those are yml keywords for booleans.  
 Each item has the following settings:
 
 * `item`: *([quest item](https://github.com/Co0sh/BetonQuest/wiki/Reference#items))*  
   The id of a quest item as defined in the `items.yml`. This item will be displayed in the menu.
   Use `packageName.id` to display the item from another package.   
-  **Example:** ``
+  **Example:** `item: menu_quests_dia`
 
 * `amount`: *(variable number)*  ***-optional***  
   The size of the stack that will be displayed in the menu.
   You can also use [variables](https://github.com/Co0sh/BetonQuest/wiki/Variables-List) here to have the amount based on  a variable. Amount is optional so you can leave it out to have a stack size of `1`.  
-  **Example:** ``
+  **Example:** `amount: '%point.reputation.amount%'`
 
 * `condition`/`conditions`: *(string)*  ***-optional***  
    You can define one or multiple conditions (seperated by `,`) which all have to be true so that the item is displayed in the menu. Use `packageName.id` to use conditions from other packages and `!` before the id to invert the condition.  
-  **Example:** ``  
+  **Example:** `condition: tag_completed`  
   
-* `click`: *(string)*  
+* `click`: *(string)*  ***-optional***    
   You can define events (each one separated by `,`) that are run whenever the item is clicked. Use `packageName.id` to use events from other packages.  
-  **Example:** ``    
+  **Example:** `click: start_quest_wood`    
 
   If you want to have other events when you left click than when you right click create a section with the two settings:  
    * `left`: events that are run on left click
@@ -76,7 +76,7 @@ Each item has the following settings:
   ```    
 * `close`: *(boolean)* ***-optional***   
   If the menu should close after the item was clicked. If this is not set the `default_close` value from the plugins config will be used.  
-  **Example:** ``
+  **Example:** `close: false`
 
 *  `text`: *(list of strings)*  
   In the text section you can specify the text that is displayed if you hover over the item.
@@ -85,24 +85,45 @@ Each item has the following settings:
   
    **Example:**
    ```
-   text:
-       - ' '
-       - ' '
+    text:
+      - '&2Quest reputation: &6&l%point.quest_reputation.amount%'
    ```
    Also like the text in conversations you can provide translations for all languages:
    ```
    text:
       en:
-         - ' '
-         - ' '
+        - '&7[Quest] &6&lThe lost amulet'
+        - '&4&o'
+        - '&eLeft click to locate npc'
+        - '&eRight click to cancel quest'
       de:
-         - ' '
-         - ' '
+        - '&7[Quest] &6&lDas verlorene Amulet'
+        - '&4&o'
+        - '&eLinksclick um den NPC zu finden'
+        - '&eRechstclick um die Quest abzubrechen'
    ```
 
 ### An example for a `items` section:
 ```yml
 items:
+  quest1_active:
+    item: menu_quests_1
+    amount: 1
+    text:
+      - '&7[Quest] &f&lBone ripper'
+      - '&f&o'
+      - '&eLeft click to locate npc'
+      - '&eRight click to cancel quest'
+    click:
+      right: menu_quests_1_cancel,menu_quests_1_cancel_msg
+      left: menu_quests_1_compass,menu_quests_1_location_msg
+    close: true
+  reputation:
+    item: menu_quests_reputation
+    amount: 1
+    text:
+      - '&2Quest reputation: &6&l%point.quest_reputation.amount%'
+    close: false
 ```
 ## The `slots` section
 In the slots section you define which items from the items section should be displayed in which slot.
@@ -112,14 +133,170 @@ If you assign multiple items the first one for which all conditions are true wil
 ### An example for a `slots` section:
 ```yml
 slots:
+  8: reputation
+  11: 'quest1_active,quest1_completed'
+  13: 'quest2_active,quest2_completed'
+  15: 'quest3_active,quest3_completed'
 ```
 
 # Example menu
 
 ```yml
-
-
-
-
+height: 3
+title: '&6&lQuests'
+bind: menu_quests_open
+command: '/quests'
+open_conditions: 'menu_quests_open_permission'
+items:
+  quest1_active:
+    item: menu_quests_1
+    amount: 1
+    conditions: '!menu_quests_1_tag_completed'
+    text:
+      en:
+        - '&7[Quest] &f&lBone ripper'
+        - '&f&oRipp some skeletons off'
+        - '&f&otheir bones to complete'
+        - '&f&othis quest.'
+        - '&f&o'
+        - '&eLeft click to locate npc'
+        - '&eRight click to cancel quest'
+      de:
+        - '&7[Quest] &f&lKnochenbrecher'
+        - '&f&oBrech den Skeletten alle'
+        - '&f&oKnochen um diese Quest'
+        - '&f&oabzuschließen'
+        - '&f&o'
+        - '&eLinksclick um den NPC zu finden'
+        - '&eRechstclick um die Quest abzubrechen'
+    click:
+      right: menu_quests_1_cancel,menu_quests_1_cancel_msg
+      left: menu_quests_1_compass,menu_quests_1_location_msg
+    close: true
+  quest1_completed:
+    item: menu_quests_1_completed
+    amount: 1
+    conditions: menu_quests_1_tag_completed
+    text:
+      en:
+        - '&2[Quest] &f&lBone ripper'
+        - '&f&oRipp some skeletons off'
+        - '&f&otheir bones to complete'
+        - '&f&othis quest.'
+        - '&f&o'
+        - '&2Quest completed!'
+      de:
+        - '&2[Quest] &f&lKnochenbrecher'
+        - '&f&oBrech den Skeletten alle'
+        - '&f&oKnochen um diese Quest'
+        - '&f&oabzuschließen'
+        - '&f&o'
+        - '&2Quest abgeschlossen!'
+    close: false
+  quest2_active:
+    item: menu_quests_2
+    amount: 1
+    conditions: '!menu_quests_2_tag_completed'
+    text:
+      en:
+        - '&7[Quest] &7&lSorcerer''s apprentice'
+        - '&d&oCollect some ingredients'
+        - '&d&ofor the sorcerer to'
+        - '&d&ocomplete this quest.'
+        - '&d&o'
+        - '&eLeft click to locate npc'
+        - '&eRight click to cancel quest'
+      de:
+        - '&7[Quest] &7&lZauberlehrling'
+        - '&d&oSammel für den Zauberer'
+        - '&d&oeinige Trankzutaten um '
+        - '&d&odiese Quest abzuschließen.'
+        - '&d&o'
+        - '&eLinksclick um den NPC zu finden'
+        - '&eRechstclick um die Quest abzubrechen'
+    click:
+      right: menu_quests_2_cancel,menu_quests_2_cancel_msg
+      left: menu_quests_2_compass,menu_quests_2_location_msg
+    close: true
+  quest2_completed:
+    item: menu_quests_2_completed
+    amount: 1
+    conditions: menu_quests_2_tag_completed
+    text:
+      en:
+        - '&2[Quest] &7&lSorcerer''s apprentice'
+        - '&d&oCollect some ingredients'
+        - '&d&ofor the sorcerer to'
+        - '&d&ocomplete this quest.'
+        - '&d&o'
+        - '&2Quest completed!'
+      de:
+        - '&2[Quest] &7&lZauberlehrling'
+        - '&d&oSammel für den Zauberer'
+        - '&d&oeinige Trankzutaten um '
+        - '&d&odiese Quest abzuschließen.'
+        - '&d&o'
+        - '&2Quest abgeschlossen!'
+    close: false
+  quest3_active:
+    item: menu_quests_3
+    amount: 1
+    conditions: '!menu_quests_3_tag_completed'
+    text:
+      en:
+        - '&7[Quest] &6&lThe lost amulet'
+        - '&4&oFind the lost amulet of'
+        - '&4&oSonequa to complete '
+        - '&4&othis quest.'
+        - '&4&o'
+        - '&eLeft click to locate npc'
+        - '&eRight click to cancel quest'
+      de:
+        - '&7[Quest] &6&lDas verlorene Amulet'
+        - '&4&oFinde das verlorene Amulet'
+        - '&4&ovon Sonequa um diese'
+        - '&4&oQuest abzuschließen.'
+        - '&4&o'
+        - '&eLinksclick um den NPC zu finden'
+        - '&eRechstclick um die Quest abzubrechen'
+    click:
+      right: menu_quests_3_cancel,menu_quests_3_cancel_msg
+      left: menu_quests_3_compass,menu_quests_3_location_msg
+    close: true
+  quest3_completed:
+    item: menu_quests_3_completed
+    amount: 1
+    conditions: menu_quests_3_tag_completed
+    text:
+      en:
+        - '&2[Quest] &6&lThe lost amulet'
+        - '&4&oFind the lost amulet of'
+        - '&4&oSonequa to complete '
+        - '&4&othis quest.'
+        - '&4&o'
+        - '&2Quest completed!'
+      de:
+        - '&2[Quest] &6&lDas verlorene Amulet'
+        - '&4&oFinde das verlorene Amulet'
+        - '&4&ovon Sonequa um diese'
+        - '&4&oQuest abzuschließen.'
+        - '&4&o'
+        - '&2Quest abgeschlossen!'
+    close: false
+  reputation:
+    item: menu_quests_reputation
+    amount: 1
+    text:
+      en:
+        - '&2Quest reputation: &6&l%point.quest_reputation.amount%'
+      de:
+        - '&2Quest Ansehen: &6&l%point.quest_reputation.amount%'
+    click: menu_quests_reputation_msg
+    close: true
+slots:
+  8: reputation
+  11: 'quest1_active,quest1_completed'
+  13: 'quest2_active,quest2_completed'
+  15: 'quest3_active,quest3_completed'
 ```
 
