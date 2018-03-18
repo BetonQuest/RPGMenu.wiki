@@ -1,7 +1,8 @@
 # Creating a menu
 After installing the plugin a menu folder is created in each package.
 To create a new menu just create a new `.yml` file in this folder and the plugin will automatically detect it on reload.
-Make shure that you are using `UTF8` as file encoding.
+Make shure that you are using `UTF8` as file encoding.  
+You can check if the syntax of your config is correct by using [this tool](http://www.yamllint.com/).
 
 The following section will tell you about each setting which has to be set (or can optionally be set) to configure your menu.
 # The menu settings
