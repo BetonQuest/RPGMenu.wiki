@@ -34,6 +34,14 @@ title.
   You can add a list of conditions, each one separated by a `,` which all have to be true to open the menu with a bound item or a bound command. Use `packageName.id` to use conditions from other packages and `!` before the id to invert the condition.   
   **Example:** `open_conditions: 'menu_quests_open_tag,!sneaking'`
 
+* `open_events`: *(string)* ***-optional***  
+  You can add a list of events, each one separated by a `,` which all are run when the menu opens. Use `packageName.id` to use events from other packages.   
+  **Example:** `open_events: 'menu_quests_open_addpoints,menu_quests_open_effect_resistance_short'`
+
+* `close_events`: *(string)* ***-optional***  
+  You can add a list of events, each one separated by a `,` which all are run when the menu is closed. Use `packageName.id` to use events from other packages.   
+  **Example:** `close_events: 'menu_quests_reopen'`
+
 * `items`: *(configuration section)*   
   In this section you define the items which should be displayed in the menu.
   Have a look at [the items section](#the-items-section) part of the wiki which is covering this topic.
@@ -130,13 +138,16 @@ In the slots section you define which items from the items section should be dis
 You can also assign multiple items to the same slot and use conditions in [the items section](#the-items-section) specify which one should be used.
 If you assign multiple items the first one for which all conditions are true will be displayed.
 
+Another thing you can do is assigning multiple items to a row of slots. Now the slots are filled up on by one with the items from the list which have all conditions returning true.  
+To make this more clear I want to show you this example:  
+`0-2: 'quest1,quest2,quest3'`  
+Assuming that the conditions for the items say that quest1 and quest3 should be displayed to the player but quest2 shouldn't then quest1 would be in the slot 0 and quest3 in the slot 1. Slot 2 would stay empty.
+
 ### An example for a `slots` section:
 ```yml
 slots:
   8: reputation
-  11: 'quest1_active,quest1_completed'
-  13: 'quest2_active,quest2_completed'
-  15: 'quest3_active,quest3_completed'
+  11-15: 'quest1_active,quest2_active,quest3_active,'
 ```
 
 # Example menu
