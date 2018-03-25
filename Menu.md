@@ -147,7 +147,7 @@ Assuming that the conditions for the items say that quest1 and quest3 should be 
 ```yml
 slots:
   8: reputation
-  11-15: 'quest1_active,quest2_active,quest3_active,'
+  11-15: 'quest1_active,quest2_active,quest3_active'
 ```
 
 # Example menu
