@@ -310,5 +310,5 @@ slots:
   13: 'quest2_active,quest2_completed'
   15: 'quest3_active,quest3_completed'
 ```
-> **How the menu looks ingame:**
+> **How the menu looks ingame:**  
 > ![image](https://cdn.discordapp.com/attachments/420985429840625676/424927791948234772/giphy.gif)
