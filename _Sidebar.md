@@ -1,6 +1,6 @@
 Content
 -----------------------------------------
-* [Home](wiki#rpgmenu-wiki)
+* [Home](Home)
 * [Commands](Commands#commands)
 * [New Events](Conditions,-Events,-Objectives-and-Variables#new-events)
 * [New Conditions](Conditions,-Events,-Objectives-and-Variables#new-conditions)
