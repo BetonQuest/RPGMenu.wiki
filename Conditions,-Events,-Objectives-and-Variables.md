@@ -24,7 +24,7 @@ This objective is completed when the player opens the menu with the given id.
 The only required argument is the id of the menu.
 If you want to use menus from other packages just use `packageName.id` format.
 
-The objective also has the property `menu` which can be used by the [objective variable](https://github.com/Co0sh/BetonQuest/wiki/Variables-List#objective-objective). It returns the title of the menu which should be opened.
+The objective also has the property `menu` which can be used by the [objective variable](https://betonquest.github.io/BetonQuest/versions/dev/User-Documentation/Variables-List/#variables-list). It returns the title of the menu which should be opened.
 
 **Example:** `menu quest_gui`
 
