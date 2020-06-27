@@ -1,5 +1,5 @@
 ## Creating quest menus
-To create a menu that gives the player a overview of his open quests just define one menu item for each quest.
+To create a menu that gives the player an overview of his open quests just define one menu item for each quest.
 Set the [conditions](Menu#the-items-section) for this item so it is only displayed if the quest is not finished (use the [tag condition](https://github.com/Co0sh/BetonQuest/wiki/Conditions-List#tag-tag)).  
 Then assign all those items to [a row of slots](Menu#the-slots-section) so that they are sorted perfectly.
 
